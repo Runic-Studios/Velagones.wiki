@@ -2,7 +2,6 @@
 - [Overview](Overview)
 - [Getting Started (Installation)](Getting-Started)
 - [Configuring Autoscalers](Autoscaler)
-- [Configuring Server Selectors](Server-Selector)
 
 # Advanced
 - [Lifecycle of a Game Server](Lifecycle)
