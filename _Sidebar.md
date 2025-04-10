@@ -4,7 +4,7 @@
 - [Configuring Autoscalers](Autoscaler)
 
 # Advanced
-- [Lifecycle of a Game Server](Lifecycle)
+- [Velagones Internals](Internals)
 - [Creating a Velagones Extension](Extension)
 - [Custom Server Selectors](Custom-Server-Selector)
 - [Custom Autoscalers](Custom-Autoscaler)
