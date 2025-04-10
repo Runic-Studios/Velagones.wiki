@@ -122,6 +122,8 @@ Note the following:
     - Choose the port you would like to have gRPC listen on (recommended 50051).
       - This must be the same as the `VELAGONES_GRPC_PORT` environment variable.
 - The `VELAGONES_GRPC_PORT` environment variable is required and must be set to the same value as the `grpc` port's `containerPort` value.
+- The `health.initialDelaySeconds` value in the game server spec should be set to a liberal estimate of how much time you think your server takes to startup (including all the paper plugin loading).
+  - Setting this value too low will cause your game servers to be terminated before they finish starting up.
 
 # Additional Configuration
 
