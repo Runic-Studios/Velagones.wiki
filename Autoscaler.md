@@ -1,3 +1,24 @@
+# Understanding Autoscalers
+
+Velagones autoscalers can be configured to perform the following calculation in any way:
+
+<i>In one fleet, given the number of connected players and number of active servers, how many servers should we aim to have?</i>
+
+In Velagones, each fleet gets a separate autoscaler, if enabled. Each fleet calculates their player counts separately, and requests servers to be scaled from that fleet.
+
+Velagones ships with a default autoscaler that is quite powerful and should fit many use-cases, but there do exist options to [configure a custom autoscaler](Custom-Autoscaler).
+
+- When a fleet autoscaler requests more servers, Velagones communicates with the Agones API via webhook and indicates to it that we should scale up by that amount.
+- When a fleet autoscaler requests fewer servers, Velagones does two things:
+  - Registers that server as "Deactivated": this means that new players will not be connected to here, and it will not consider this server in autoscaling calculations.
+  - Sends the server a "Deactivated" message: this tells it that once all of its players have left, it should shutdown.
+
+Note that: 
+- Deactivated servers do not shutdown immediately, or initiate any sort of countdown until shutdown. 
+- Deactivated servers are not reactivated at any point. Velagones will opt instead to create new servers instead of recycling old ones. 
+
+If you want to modify either of these behaviours, look into [creating a Velagones extension](Extension).
+
 # Velagones Default Autoscaler
 
 For any fleet that you configure in the Velocity Velagones `config.yaml`, you can attach an autoscaler by setting `autoscaler.type` to `default`.
