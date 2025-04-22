@@ -129,4 +129,4 @@ Note the following:
 
 Autoscaler configuration is detailed [here](Autoscaler).
 
-Server selector configuration (packed or distributed) is quite limiting, as it only works on networks where all servers are identical and it doesn't matter which one players connect to (i.e. there is no matchmaking or separate server types). To instead create a custom Server Selector, look [here](Custom-Server-Selector)
+Server selector configuration (packed or distributed) is quite limiting, as it only works on networks where all servers are identical and it doesn't matter which one players connect to (i.e. there is no matchmaking or separate server types). To instead create a custom Server Selector, look [here](Extension)
