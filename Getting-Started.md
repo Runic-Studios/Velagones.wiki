@@ -10,7 +10,7 @@ A few things to note:
 
 ## Game Namespace
 
-A sample set of manifests can be found [here](https://github.com/Runic-Studios/Velagones/tree/main/example/manifest).
+A sample set of the following manifests can be found [here](https://github.com/Runic-Studios/Velagones/tree/main/example/manifest).
 
 The following resources should be all deployed in one <b>separate</b> namespace from Agones. This tutorial will call it `game`.
 - The Velocity Proxy as a Kubernetes Deployment with one replica.
@@ -28,6 +28,9 @@ You will also need the following RBAC resources:
 Finally,
 - (Optionally) one Agones `FleetAutoscaler` for each fleet if you enable Velagones autoscaling for that fleet
   - This should access the Velocity Service on `/autoscale` with a port of your choice (default 7070).
+
+A sample set of these manifests can be found [here](https://github.com/Runic-Studios/Velagones/tree/main/example/manifest).
+
 
 ## Ingress
 
