@@ -7,7 +7,7 @@ Note that to do the following you <b>do NOT</b> need to create a Velagones exten
 - Use basic logic to determine which Paper server new players are routed to
   - See [Configuring Velocity Velagones](Getting-Started#velocity-velagones) for how to configure a <b>packed</b> or <b>distributed</b> server selector.
 - Add and configure more fleets
-  - See [Configureing Velocity Velagones](Getting-Started#velocity-velagones) for how to add and configure more individual fleets
+  - See [Configuring Velocity Velagones](Getting-Started#velocity-velagones) for how to add and configure more individual fleets
 
 You <b>do</b> need to create a Velagones extension to do the following:
 - Create a custom autoscaler with your own logic/timings
