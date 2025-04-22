@@ -6,7 +6,7 @@ Velagones autoscalers can be configured to perform the following calculation in 
 
 In Velagones, each fleet gets a separate autoscaler, if enabled. Each fleet calculates their player counts separately, and requests servers to be scaled from that fleet.
 
-Velagones ships with a default autoscaler that is quite powerful and should fit many use-cases, but there do exist options to [configure a custom autoscaler](Custom-Autoscaler).
+Velagones ships with a default autoscaler that is quite powerful and should fit many use-cases, but there do exist options to [configure a custom autoscaler](Extending-Velagones).
 
 - When a fleet autoscaler requests more servers, Velagones communicates with the Agones API via webhook and indicates to it that we should scale up by that amount.
 - When a fleet autoscaler requests fewer servers, Velagones does two things:
@@ -93,4 +93,4 @@ All of the following fields are required for the default autoscaler:
 
 # Creating a Custom Autoscaler
 
-Check [here](Custom-Autoscaler) for more details on (programatically) creating a custom autoscaler using the Velagones API.
+Check [here](Extension) for more details on (programatically) creating a custom autoscaler using the Velagones API.
