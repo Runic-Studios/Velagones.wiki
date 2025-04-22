@@ -39,13 +39,13 @@ dependencies {
 To create a plugin that adds additional configuration, add the following `@Dependency` to your plugin declaration:
 ```kotlin
 @Plugin(
-	id  =  "velagones-extension",
-	name  =  "My Velagones extension",
-	version  =  "0.0.1",
-	dependencies  = { @Dependency(id  =  "velagones") }
+    id  =  "velagones-extension",
+    name  =  "My Velagones extension",
+    version  =  "0.0.1",
+    dependencies  = { @Dependency(id  =  "velagones") }
 )
 class  VelocityExtensionPlugin @Inject constructor(...) {
-	// ...
+    // ...
 }
 ```
 
@@ -73,7 +73,7 @@ class MyAutoscaler: Autoscaler {
 ```kotlin
 @Subscribe
 fun onVelagonesInitialize(event: VelagonesInitializeEvent) {
-	event.registerCustomAutoscaler("my-autoscaler", MyAutoscaler())
+    event.registerCustomAutoscaler("my-autoscaler", MyAutoscaler())
 }
 ```
 
@@ -116,7 +116,7 @@ class MyServerSelector: ServerSelector {
 ```kotlin
 @Subscribe
 fun onVelagonesInitialize(event: VelagonesInitializeEvent) {
-	event.registerCustomServerSelector(MyServerSelector())
+    event.registerCustomServerSelector(MyServerSelector())
 }
 ```
 
