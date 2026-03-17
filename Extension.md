@@ -1,3 +1,4 @@
+
 # What do Velagones Extensions Do?
 
 Note that to do the following you <b>do NOT</b> need to create a Velagones extension:
@@ -17,6 +18,9 @@ You <b>do</b> need to create a Velagones extension to do the following:
   - This can include things like automatically kicking players once a timer runs out
 - Write custom activation logic for Paper servers
   - This can include things like passing on activation state to your plugins
+- Manage "rogue" game servers
+  - These are game servers assigned to a fleet that Velagones is not aware of (in its config), or not part of a fleet at all
+  - You must have the `track-rogues` setting in Velagones config set to `true`, check [Getting Started](Getting-Started) for more configuration information.
 
 For any of these use cases, you must create an <b>additional</b> plugin for either Velocity, or Paper, or both. 
 - Velocity (modify autoscaling, server selecting logic, and more)
@@ -72,7 +76,7 @@ class MyAutoscaler: Autoscaler {
 2) Register a configuration listener to inject the custom autoscaler:
 ```kotlin
 @Subscribe
-fun onVelagonesInitialize(event: VelagonesInitializeEvent) {
+fun onVelagonesPreInitialize(event: VelagonesPreInitializeEvent) {
     event.registerCustomAutoscaler("my-autoscaler", MyAutoscaler())
 }
 ```
@@ -115,7 +119,7 @@ class MyServerSelector: ServerSelector {
 2) Register a configuration listener to inject the custom server selector:
 ```kotlin
 @Subscribe
-fun onVelagonesInitialize(event: VelagonesInitializeEvent) {
+fun onVelagonesPreInitialize(event: VelagonesPreInitializeEvent) {
     event.registerCustomServerSelector(MyServerSelector())
 }
 ```
@@ -147,6 +151,27 @@ fun onVelagonesRemoveServer(event: VelagonesRemoveServerEvent) {
     // Can use event.server
 }
 ```
+
+## List All Velagones Servers
+If you want to get a list of servers Velocity is connected to, this is possible through the Velocity API. But if you do this instead through the Velagones API, you will also be aware of their group/fleet IDs and other Velagones details like their capacity.
+```kotlin
+private lateinit var velagonesAPI: VelagonesAPI
+
+@Subscribe
+fun onVelagonesInitialize(event: VelagoneInitializeEvent) {
+    velagonesAPI = event.velagonesAPI // Retrieve API instance on initialize
+}
+
+fun myFunction() {
+    for (velagonesGameServer in velagonesAPI.getGameServers()) {
+        val groupID = velagonesGameServer.group
+        val registeredServer = velagonesGameServer.registeredServer
+        val capacity = velagonesGameServer.capacity // this is Int.MAX_VALUE for rogues
+        // ...
+    }
+}
+```
+
 # Extending Paper Velagones
 
 Add to your `build.gradle.kts`:
