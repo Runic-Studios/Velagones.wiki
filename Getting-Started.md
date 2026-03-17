@@ -1,3 +1,4 @@
+
 # Setup
 
 ## Agones
@@ -60,6 +61,8 @@ fleets:
     serverCapacity: 20
     autoscaler:
       type: disabled
+ 
+track-rogues: false
 ```
 
 - The `selector.type` key defaults to `distributed`: this dictates how we will select the server for each new player to connect to.
@@ -74,6 +77,8 @@ fleets:
   - The `autoscaler.type` key is required.
     - `disabled`: Velagones will not attempt to autoscale your fleet, and will not create more replicas in this fleet.
     - `default`: the Velagones built-in autoscaler will be active. For more information on configuring autoscalers, check out [Configuring Autoscalers](Autoscaler)
+
+- The `track-rogues` value is optional and defaults to `false`. For more information, check [Tracking Rogues](#tracking-rogue-game-servers).
 
 ## Fleet Configuration
 
@@ -127,6 +132,15 @@ Note the following:
 - The `VELAGONES_GRPC_PORT` environment variable is required and must be set to the same value as the `grpc` port's `containerPort` value.
 - The `health.initialDelaySeconds` value in the game server spec should be set to a liberal estimate of how much time you think your server takes to startup (including all the paper plugin loading).
   - Setting this value too low will cause your game servers to be terminated before they finish starting up.
+
+## Tracking Rogue Game Servers
+- "Rogue" game servers are those that either have a fleet identifier which Velagones is not aware of (i.e. not in Velagones config), or is not part of a fleet at all.
+  - By default, Velagones ignores such servers.
+- When you enable the `track-rogues` setting in Velagones config, we will attempt to reach out to these servers and connect them to the Velocity server, with some important caveats:
+  - Rogue game servers (obviously) don't have autoscalers or capacity limits that Velagones can track
+  - Rogue game servers will **never be routed** any players by the server selectors, unless you configure a custom server selector.
+  - They will appear to have group ID `velagones-rogues` in the code
+- Tracking rogues is useful if you are going to write a [Velagones Extension](Extension) that can make use of these game servers, since they can be seen in the [Velagones API](Extension).
 
 # Additional Configuration
 
