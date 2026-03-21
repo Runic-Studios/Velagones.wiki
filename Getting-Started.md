@@ -142,6 +142,14 @@ Note the following:
   - They will appear to have group ID `velagones-rogues` in the code
 - Tracking rogues is useful if you are going to write a [Velagones Extension](Extension) that can make use of these game servers, since they can be seen in the [Velagones API](Extension).
 
+## Velagones Commands
+Velagones includes a `/velagones` command on Paper servers (requires the `velagones.command` permission).
+- With no arguments (or with "status") it will print the current state of the paper server (READY/ALLOCATED/SHUTDOWN/UNHEALTHY/etc). See [Understanding Game Server Lifecycle](Lifecycle) for more information.
+- Writing `/velagones ready` or `/velagones shutdown` or `/velagones allocate` will immediately update the status of the gameserver with the Agones SDK
+- WARNING: this is a dangerous command!
+  - Doing `/velagones shutdown` will cause the Agones controller to immediately terminate this instance (gracefully).
+  - Doing `/velagones ready` will allow the Agones controller to terminate this server during rolling updates.
+
 # Additional Configuration
 
 Autoscaler configuration is detailed [here](Autoscaler).
